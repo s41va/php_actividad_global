@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello LoginController!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <h1>Hecho por Salvador Díaz Román</h1>
+
+    <div class="container mt-5" style="max-width: 400px;">
+        <h2 class="text-center mb-4">Iniciar sesión</h2>
+
+        {# Mensajes flash (éxito o error) #}
+        {% for tipo, mensajes in app.flashes %}
+            {% for mensaje in mensajes %}
+                <div class="alert alert-{{ tipo == 'error' ? 'danger' : 'success' }}">
+                    {{ mensaje }}
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        {{ form_start(form) }}
+        {{ form_row(form.username) }}
+        {{ form_row(form.password) }}
+        {{ form_row(form.login) }}
+        {{ form_end(form) }}
+    </div>
+
+</div>
+{% endblock %}

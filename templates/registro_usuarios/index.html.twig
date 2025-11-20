@@ -1,0 +1,159 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello RegistroUsuariosController!{% endblock %}
+
+{% block body %}
+    <style>
+        .example-wrapper {
+            margin: 1em auto;
+            max-width: 800px;
+            width: 95%;
+            font: 18px/1.5 sans-serif;
+        }
+
+        .example-wrapper code {
+            background: #F5F5F5;
+            padding: 2px 6px;
+        }
+
+
+
+        /* Esto aplicará el borde a todas las cajas de texto, email, password, etc. */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        button[type="submit"] {
+            border: 2px solid black;
+            border-radius: 4px; /* Un radio un poco mayor queda mejor en inputs */
+            padding: 5px; /* Para que el texto no quede pegado al borde */
+            margin-bottom: 10px; /* Para separar los campos */
+        }
+
+
+    </style>
+
+    <div class="example-wrapper">
+        <h1>Hecho por Salvador Diaz Román</h1>
+
+        <h2>Formulario de Registro de Usuarios</h2>
+        <p>Usuario no registrado, Registrate aqui</p>
+
+
+        {% if form.vars.submitted and form.vars.valid %}
+            ## 📝 Detalles del Formulario
+
+            <table class="table table-striped table-bordered">
+                <tbody>
+                {# Nombre #}
+                <tr>
+                    <th>Nombre</th>
+                    <td>{{ form.name.vars.value }}</td>
+                </tr>
+
+                {# Apellidos #}
+                <tr>
+                    <th>Apellidos</th>
+                    <td>{{ form.apellido.vars.value }}</td>
+                </tr>
+
+                {# Correo Electrónico #}
+                <tr>
+                    <th>Correo Electrónico</th>
+                    <td>{{ form.email.vars.value }}</td>
+                </tr>
+
+                {# Nombre de Usuario #}
+                <tr>
+                    <th>Nombre de Usuario</th>
+                    <td>{{ form.username.vars.value }}</td>
+                </tr>
+
+                {# Contraseña (Nota: Evita mostrar contraseñas reales en tablas de confirmación) #}
+                <tr>
+                    <th>Contraseña</th>
+                    <td>{{ form.clave.vars.value }}</td>
+                </tr>
+
+                {# Repite la Contraseña #}
+                <tr>
+                    <th>Repite la Contraseña</th>
+                    <td>{{ form.clave2.vars.value }}</td>
+                </tr>
+
+                {# Acepta Condiciones #}
+                <tr>
+                    <th>Acepta Condiciones</th>
+                    <td>
+                        {# Comprueba el valor booleano (true/false) #}
+                        {% if form.aceptaCondiciones.vars.value %}
+                            <span class="text-success">Sí</span>
+                        {% else %}
+                            <span class="text-danger">No</span>
+                        {% endif %}
+                    </td>
+                </tr>
+
+
+
+                </tbody>
+            </table>
+        {% else %}
+            <div class="space-y-4 p-6 bg-white rounded-lg shadow-xl">
+
+                {# Renderizar todos los campos individualmente para mejor control de diseño #}
+                <div>
+                    {{ form_label(form.name) }}
+                    {{ form_widget(form.name, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.name) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.apellido) }}
+                    {{ form_widget(form.apellido, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.apellido) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.email) }}
+                    {{ form_widget(form.email, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.email) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.usuario) }}
+                    {{ form_widget(form.usuario, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.usuario) }}
+                </div>
+
+                {# Importante: El campo 'password' debe estar presente en el formulario (aunque no lo muestres en la lista de datos por seguridad) #}
+                <div>
+                    {{ form_label(form.clave) }}
+                    {{ form_widget(form.clave, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.clave) }}
+                </div>
+
+                <div>
+                    {{ form_label(form.clave2) }}
+                    {{ form_widget(form.clave2, {'attr': {'class': 'w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500'}}) }}
+                    {{ form_errors(form.clave2) }}
+                </div>
+
+                <div class="flex items-center space-x-2 form-check">
+                    {{ form_widget(form.aceptaCondiciones, {'attr': {'class': 'form-check-input'}}) }}
+                    {{ form_label(form.aceptaCondiciones, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    {{ form_errors(form.aceptaCondiciones) }}
+                </div>
+
+                {# Botón de Envío: Usa la función form_row para renderizar el botón (asumiendo que tiene un tipo SubmitType) #}
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-md transition duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 mt-4">
+                    Registrase
+                </button>
+            </div>
+
+            {{ form_end(form) }}
+
+        {% endif %}
+
+
+    </div>
+{% endblock %}

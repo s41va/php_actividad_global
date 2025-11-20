@@ -1,3 +1,22 @@
+#[Route('/login', name: 'app_login')]
+app_login:
+    path: /
+    controller: App\Controller\LoginController::index
+    methods: [GET, POST]
+
+#[Route('/registro/usuarios', name: 'app_registro_usuarios')]
+app_registro_usuarios:
+    path: /registro
+    controller: App\Controller\RegistroUsuariosController::index
+    methods: [GET, POST]
+
+#[Route('/home', name: 'app_home')]
+app_home:
+    path: /home
+    controller: App\Controller\HomeController::index
+    methods: [GET, POST]
+
+
 controllers:
     resource:
         path: ../src/Controller/
